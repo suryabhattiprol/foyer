@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Foyer: walk a building before your first day</title>
+    <meta name="description" content="Upload a building's floor plans and walk them by ear before you go." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div id="home" class="site">
+      <a class="skip" href="#top">Skip to content</a>
+      <header class="masthead">
+        <a class="logo" href="#top">Foyer</a>
+        <nav aria-label="Page">
+          <a href="#how">How it works</a>
+          <a href="#hear">What you hear</a>
+          <a href="#who">Who it is for</a>
+          <a href="#limits">Limits</a>
+        </nav>
+        <button id="demo" type="button">Open the demo</button>
+      </header>
+
+      <main id="top">
+        <section id="homedrop" class="hero" aria-labelledby="headline">
+          <div class="pitch">
+            <h1 id="headline">Know the building before your first day in it.</h1>
+            <p>Upload its floor plans. Foyer turns them into a place you can walk by ear, floor by floor, with the arrow keys.</p>
+            <div class="actions">
+              <button id="choose" type="button" class="strong">Upload a floor plan</button>
+              <button id="homesample" type="button" class="link">Try a sample PDF</button>
+            </div>
+            <input id="homefiles" class="sr" type="file" accept="application/pdf,image/*" multiple tabindex="-1" aria-hidden="true" />
+            <p class="small">A PDF with one floor per page, or a picture of each floor. You can also drop the file here. It stays on your device.</p>
+            <p id="homestatus" role="status"></p>
+          </div>
+          <figure class="heroart">
+            <div id="herostage"><canvas id="herocanvas" role="img" aria-label="A three floor school with a route drawn from the entrance to a room on the top floor"></canvas></div>
+            <figcaption>The demo school, with a route from the front door to the quiet room on Floor 3.</figcaption>
+          </figure>
+        </section>
+
+        <section id="how" class="band">
+          <h2>From a floor plan to a walk</h2>
+          <ol class="steps">
+            <li>
+              <div class="shot">
+                <svg viewBox="0 0 792 520" role="img" aria-label="A printed floor plan with room names">
+                  <path d="M30 30H762V490H30V278M30 232V30M30 220H130M168 220H372M410 220H612M650 220H762M30 300H130M168 300H372M410 300H612M650 300H762M274 30V220M518 30V220M274 300V490M518 300V490" />
+                  <g><text x="152" y="125">Reception</text><text x="396" y="125">Clinic</text><text x="640" y="125">Gym</text><text x="152" y="405">Cafe</text><text x="396" y="405">Restroom</text><text x="640" y="405">Workshop</text></g>
+                </svg>
+              </div>
+              <h3>Upload the plan</h3>
+              <p>A school's PDF works, and so does a photo of the fire exit map on the wall.</p>
+            </li>
+            <li>
+              <div class="shot"><div id="tracedstage"><canvas id="tracedcanvas" role="img" aria-label="The same kind of plan traced into walls, doors and named rooms"></canvas></div></div>
+              <h3>Check what it found</h3>
+              <p>Walls and doors are traced for you. Rename a room, add the stairs, fix a wall.</p>
+            </li>
+            <li>
+              <div class="shot keysheet" role="img" aria-label="Arrow keys move, L looks around, U and D use the stairs">
+                <span></span><kbd>↑</kbd><span></span>
+                <kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd>
+                <kbd>L</kbd><kbd>U</kbd><kbd>D</kbd>
+              </div>
+              <h3>Walk it</h3>
+              <p>Step, turn and take the stairs. Doors chime from the side they are on.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="hear" class="band split">
+          <div>
+            <h2>What you hear</h2>
+            <p>These are the spoken directions for the route in the picture above, produced by the same code that guides you.</p>
+          </div>
+          <ol id="transcript" class="transcript"></ol>
+        </section>
+
+        <section id="who" class="band">
+          <h2>Who it is for</h2>
+          <dl class="people">
+            <div><dt>Blind and low-vision students</dt><dd>Practice the routes to class before arriving, with a screen reader or Foyer's own voice.</dd></div>
+            <div><dt>Autistic students</dt><dd>Rehearse a new building somewhere quiet, and find the quiet room ahead of time.</dd></div>
+            <div><dt>Wheelchair users</dt><dd>Ask for a route that avoids stairs and see which lift it uses.</dd></div>
+            <div><dt>Families and teachers</dt><dd>Make the map once from a plan and send it to the student as a link.</dd></div>
+          </dl>
+        </section>
+
+        <section id="limits" class="band split">
+          <h2>What it cannot do yet</h2>
+          <ul>
+            <li>No blind or autistic student has tried it.</li>
+            <li>Busy drawings with furniture and dimension lines need cleaning up by hand.</li>
+            <li>Room names are read from PDFs with real text. Photos get numbered rooms that you rename.</li>
+            <li>A map is for practice. It is not a safety guide.</li>
+          </ul>
+        </section>
+      </main>
+
+      <footer class="colophon">
+        <span class="logo">Foyer</span>
+        <p>Made for the AccessHack hackathon. Plans are read in your browser and are not sent to a server. The demo school and sample plan are invented.</p>
+      </footer>
+    </div>
+
+    <div id="shell" hidden>
+    <h1 class="sr">Foyer, the walking app</h1>
+    <header class="bar">
+      <button id="tab-home" type="button" class="logo" aria-label="Foyer home">Foyer</button>
+      <div id="sign" class="sign">
+        <span id="signnumber" class="number" aria-hidden="true">1</span>
+        <span class="where">
+          <strong id="signplace">Entrance hall</strong>
+          <span id="signfacing">Floor 1, facing east</span>
+        </span>
+        <span id="arrow" class="arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3 4 12h5v9h6v-9h5z" /></svg>
+        </span>
+        <span id="signtitle" class="title">Check and fix the map</span>
+      </div>
+      <nav aria-label="Mode">
+        <button id="tab-walk" type="button" aria-current="false">Walk</button>
+        <button id="tab-make" type="button" aria-current="false">Edit map</button>
+      </nav>
+    </header>
+
+    <main id="app">
+      <section id="walk" class="screen" aria-label="Walk the building">
+        <div class="rail">
+          <div id="floors" class="levels" role="group" aria-label="Floors"></div>
+        </div>
+
+        <div class="stage">
+          <div class="toolbar">
+            <p>Headphones on. Arrow keys move, <kbd>L</kbd> looks around.</p>
+            <div class="switch" role="group" aria-label="View">
+              <button id="planview" type="button" aria-pressed="true">This floor</button>
+              <button id="stackview" type="button" aria-pressed="false">Whole building</button>
+            </div>
+          </div>
+          <div id="board" class="board" role="application" tabindex="0" aria-label="Walking area. Up arrow steps forward, down arrow steps back, left and right arrows turn, L looks around, W says where you are, U and D use stairs.">
+            <canvas id="map" role="img" aria-label="Floor plan showing where you are"></canvas>
+          </div>
+          <p id="said" aria-live="off">You are at the main entrance, facing east.</p>
+          <div class="pad">
+            <button id="left" type="button"><kbd>←</kbd>Turn left</button>
+            <button id="forward" type="button" class="strong"><kbd>↑</kbd>Forward</button>
+            <button id="right" type="button"><kbd>→</kbd>Turn right</button>
+            <button id="back" type="button"><kbd>↓</kbd>Back</button>
+            <button id="look" type="button"><kbd>L</kbd>Look around</button>
+            <button id="where" type="button"><kbd>W</kbd>Where am I?</button>
+            <button id="up" type="button"><kbd>U</kbd>Go up</button>
+            <button id="down" type="button"><kbd>D</kbd>Go down</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="block">
+            <h2 id="buildingtitle"></h2>
+            <p>Learn a building before your first day in it, by ear, on your own.</p>
+          </div>
+          <div id="found" class="block found" hidden>
+            <p id="foundtext"></p>
+            <button id="fix" type="button">Check and fix the map</button>
+          </div>
+          <div class="block">
+            <label for="destination">Where do you need to go?</label>
+            <select id="destination"></select>
+            <label class="check"><input id="nostairs" type="checkbox" /> Avoid stairs</label>
+            <div class="pair">
+              <button id="guide" type="button" class="strong">Guide me</button>
+              <button id="auto" type="button">Walk it for me</button>
+            </div>
+          </div>
+          <div id="directions" class="block" hidden>
+            <h3>Directions</h3>
+            <ol id="steps"></ol>
+          </div>
+          <div class="block">
+            <h3>Check what you remember</h3>
+            <button id="quizme" type="button">Quiz me</button>
+            <div id="quiz" hidden>
+              <p id="question"></p>
+              <div class="pair">
+                <button type="button" data-answer="0">Ahead</button>
+                <button type="button" data-answer="1">Right</button>
+                <button type="button" data-answer="2">Behind</button>
+                <button type="button" data-answer="3">Left</button>
+              </div>
+            </div>
+          </div>
+          <div class="block pair">
+            <button id="voice" type="button" aria-pressed="true">Voice on</button>
+            <button id="ears" type="button">Test headphones</button>
+            <button id="hide" type="button" aria-pressed="false">Hide the map</button>
+            <button id="restart" type="button">Start over</button>
+          </div>
+          <p class="fine">Not yet tried by blind or autistic students. A map is for practice: check it against the real building with someone who knows it.</p>
+        </div>
+      </section>
+
+      <section id="make" class="screen" hidden aria-label="Build a building">
+        <div class="rail">
+          <div id="editfloors" class="levels" role="group" aria-label="Floors"></div>
+          <button id="addfloor" type="button" class="level add" aria-label="Add a blank floor">+</button>
+        </div>
+
+        <div class="stage">
+          <fieldset class="tools">
+            <legend class="sr">Tool</legend>
+            <label><input type="radio" name="tool" value="wall" checked /><span>Wall</span></label>
+            <label><input type="radio" name="tool" value="floor" /><span>Erase</span></label>
+            <label><input type="radio" name="tool" value="door" /><span>Door</span></label>
+            <label><input type="radio" name="tool" value="room" /><span>Room</span></label>
+            <label><input type="radio" name="tool" value="stairs" /><span>Stairs</span></label>
+            <label><input type="radio" name="tool" value="lift" /><span>Lift</span></label>
+            <label><input type="radio" name="tool" value="spot" /><span>Landmark</span></label>
+            <label><input type="radio" name="tool" value="start" /><span>Start</span></label>
+            <input id="placename" type="text" maxlength="40" placeholder="Name, then click the map" aria-label="Name for what you are adding" autocomplete="off" />
+            <button id="undo" type="button">Undo</button>
+          </fieldset>
+          <div id="editboard" class="board">
+            <canvas id="edit" tabindex="0" aria-label="Map editor. Arrow keys move the square, Enter applies the chosen tool."></canvas>
+          </div>
+          <p id="editnote" role="status">Upload floor plans, or draw on this blank floor.</p>
+        </div>
+
+        <div class="panel">
+          <div class="block">
+            <div id="drop" class="drop">
+              <label for="files" class="big">Upload floor plans</label>
+              <p>Drop a PDF with one floor per page, or one picture per floor. Foyer finds the walls, doors and room names. Files stay on this device.</p>
+              <input id="files" type="file" accept="application/pdf,image/*" multiple />
+            </div>
+            <div class="pair">
+              <button id="sample" type="button" class="strong">Try a sample PDF</button>
+              <label class="button">Add a floor<input id="morefiles" class="sr" type="file" accept="application/pdf,image/*" multiple /></label>
+            </div>
+          </div>
+          <details class="block">
+            <summary>Adjust the tracing</summary>
+            <label for="detail">Detail</label>
+            <input id="detail" type="range" min="40" max="140" step="4" value="80" />
+            <label for="darkness">Include fainter lines</label>
+            <input id="darkness" type="range" min="-80" max="80" step="5" value="0" />
+          </details>
+          <div class="block">
+            <label for="floorname">This floor</label>
+            <div class="inline">
+              <input id="floorname" type="text" maxlength="30" />
+              <button id="removefloor" type="button">Remove</button>
+            </div>
+            <ul id="names" aria-label="Named places on this floor"></ul>
+          </div>
+          <div class="block">
+            <label for="buildingname">Building name</label>
+            <input id="buildingname" type="text" maxlength="40" value="My building" />
+            <button id="use" type="button" class="strong wide">Walk this building</button>
+            <div class="pair">
+              <button id="share" type="button">Copy link</button>
+              <button id="save" type="button">Save file</button>
+              <label class="button">Open file<input id="open" class="sr" type="file" accept=".foyer,text/plain" /></label>
+              <button id="copydemo" type="button">Practice school</button>
+            </div>
+            <input id="link" type="text" readonly hidden aria-label="Link to this building" />
+          </div>
+        </div>
+      </section>
+    </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
